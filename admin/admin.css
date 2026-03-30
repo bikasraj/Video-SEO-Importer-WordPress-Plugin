@@ -1,0 +1,337 @@
+/* ─── VSI Admin Styles ─────────────────────────────────────────── */
+:root {
+    --vsi-primary:   #2563eb;
+    --vsi-primary-d: #1d4ed8;
+    --vsi-success:   #16a34a;
+    --vsi-danger:    #dc2626;
+    --vsi-warn:      #d97706;
+    --vsi-purple:    #7c3aed;
+    --vsi-gray:      #6b7280;
+    --vsi-bg:        #f8fafc;
+    --vsi-white:     #ffffff;
+    --vsi-border:    #e2e8f0;
+    --vsi-radius:    12px;
+    --vsi-shadow:    0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.04);
+}
+
+.vsi-admin-wrap { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+/* Header */
+.vsi-header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+    padding: 20px 28px;
+    margin: -20px -20px 24px;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 4px 20px rgba(37,99,235,.25);
+}
+.vsi-header-inner { display: flex; align-items: center; justify-content: space-between; }
+.vsi-logo { display: flex; align-items: center; gap: 10px; color: #fff; }
+.vsi-logo .dashicons { font-size: 28px; width: 28px; height: 28px; color: #93c5fd; }
+.vsi-logo h1 { margin: 0; color: #fff; font-size: 22px; font-weight: 700; }
+.vsi-version { background: rgba(255,255,255,.15); color: #e0f2fe; padding: 4px 10px; border-radius: 20px; font-size: 12px; }
+.vsi-back-btn { color: #bfdbfe; text-decoration: none; font-size: 13px; }
+.vsi-back-btn:hover { color: #fff; }
+
+/* Content */
+.vsi-content { max-width: 900px; }
+
+/* SEO Banner */
+.vsi-seo-banner {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 18px;
+    background: #f0fdf4; border: 1px solid #bbf7d0;
+    border-radius: 8px; margin-bottom: 20px; font-size: 14px;
+}
+.vsi-seo-none { background: #fefce8; border-color: #fde68a; }
+.vsi-seo-icon { font-size: 18px; }
+.vsi-badge-active { background: #16a34a; color: #fff; padding: 2px 8px; border-radius: 12px; font-size: 11px; margin-left: 6px; }
+
+/* Stats Grid */
+.vsi-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.vsi-stat-card {
+    background: var(--vsi-white); border-radius: var(--vsi-radius);
+    padding: 20px; display: flex; align-items: center; gap: 14px;
+    box-shadow: var(--vsi-shadow); border: 1px solid var(--vsi-border);
+    transition: transform .2s, box-shadow .2s;
+}
+.vsi-stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+.vsi-stat-blue  { border-left: 4px solid var(--vsi-primary); }
+.vsi-stat-green { border-left: 4px solid var(--vsi-success); }
+.vsi-stat-purple{ border-left: 4px solid var(--vsi-purple); }
+.vsi-stat-icon  { font-size: 26px; }
+.vsi-stat-number{ display: block; font-size: 28px; font-weight: 800; color: #0f172a; line-height: 1; }
+.vsi-stat-label { font-size: 12px; color: var(--vsi-gray); margin-top: 2px; display: block; }
+
+/* Cards */
+.vsi-import-card, .vsi-settings-card, .vsi-platforms-card, .vsi-csv-info-card,
+.vsi-sample-card, .vsi-progress-card, .vsi-results-card, .vsi-quick-actions {
+    background: var(--vsi-white); border-radius: var(--vsi-radius);
+    padding: 24px; margin-bottom: 20px;
+    box-shadow: var(--vsi-shadow); border: 1px solid var(--vsi-border);
+}
+.vsi-import-card h2, .vsi-settings-card h2, .vsi-quick-actions h2,
+.vsi-platforms-card h2, .vsi-csv-info-card h2, .vsi-results-card h2, .vsi-progress-card h2 {
+    margin: 0 0 16px; font-size: 16px; font-weight: 700; color: #0f172a;
+}
+
+/* Upload Zone */
+.vsi-upload-zone {
+    border: 2px dashed var(--vsi-primary); border-radius: 12px;
+    padding: 40px 20px; text-align: center; background: #eff6ff;
+    cursor: pointer; transition: all .2s; margin-bottom: 16px;
+}
+.vsi-upload-zone:hover, .vsi-upload-zone.vsi-drag-over {
+    background: #dbeafe; border-color: var(--vsi-primary-d);
+}
+.vsi-upload-icon { font-size: 48px; display: block; margin-bottom: 10px; }
+.vsi-upload-text { font-size: 15px; font-weight: 600; color: #1e40af; margin: 0 0 4px; }
+.vsi-upload-hint { font-size: 12px; color: var(--vsi-gray); margin: 0 0 16px; }
+
+/* File Info */
+.vsi-file-info {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px; background: #f0fdf4; border: 1px solid #bbf7d0;
+    border-radius: 8px; margin-bottom: 16px;
+}
+.vsi-file-icon { font-size: 20px; }
+.vsi-remove-btn { margin-left: auto; background: none; border: none; color: var(--vsi-danger); cursor: pointer; font-size: 16px; }
+
+/* Import Options */
+.vsi-import-options { margin-bottom: 20px; }
+.vsi-import-options h3 { font-size: 14px; color: #374151; margin-bottom: 10px; }
+.vsi-options-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+.vsi-option-check { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+.vsi-option-check input { cursor: pointer; }
+
+/* Buttons */
+.vsi-btn-primary, .vsi-action-btn.vsi-btn-primary {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--vsi-primary); color: #fff;
+    padding: 8px 18px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    border: none; cursor: pointer; text-decoration: none;
+    transition: background .2s, transform .1s;
+}
+.vsi-btn-primary:hover { background: var(--vsi-primary-d); color: #fff; transform: translateY(-1px); }
+.vsi-btn-primary:disabled { background: #93c5fd; cursor: not-allowed; transform: none; }
+.vsi-btn-secondary {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #f1f5f9; color: #334155;
+    padding: 8px 18px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    border: 1px solid var(--vsi-border); cursor: pointer; text-decoration: none;
+    transition: background .2s;
+}
+.vsi-btn-secondary:hover { background: #e2e8f0; color: #334155; }
+.vsi-btn-outline {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: transparent; color: var(--vsi-primary);
+    padding: 8px 18px; border-radius: 8px; font-size: 14px; font-weight: 600;
+    border: 2px solid var(--vsi-primary); cursor: pointer; text-decoration: none;
+    transition: all .2s;
+}
+.vsi-btn-outline:hover { background: var(--vsi-primary); color: #fff; }
+.vsi-btn-lg  { padding: 10px 24px; font-size: 15px; }
+.vsi-btn-xl  { padding: 14px 32px; font-size: 16px; width: 100%; justify-content: center; }
+.vsi-btn-sm  { padding: 4px 10px; font-size: 12px; border-radius: 6px; }
+
+/* Quick Actions */
+.vsi-action-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.vsi-action-btn { padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; }
+.vsi-action-btn .dashicons { font-size: 16px; width: 16px; height: 16px; }
+
+/* Progress */
+.vsi-progress-bar-wrap { background: #e2e8f0; border-radius: 100px; overflow: hidden; height: 22px; margin-bottom: 12px; }
+.vsi-progress-bar {
+    height: 100%; background: linear-gradient(90deg, #2563eb, #7c3aed);
+    width: 0%; transition: width .4s; display: flex; align-items: center; justify-content: center;
+    border-radius: 100px; font-size: 11px; color: #fff; font-weight: 600; min-width: 32px;
+}
+.vsi-status-msg { font-size: 13px; color: var(--vsi-gray); }
+
+/* Results */
+.vsi-result-stats { display: flex; gap: 16px; margin-bottom: 20px; }
+.vsi-stat-mini { text-align: center; padding: 14px 24px; border-radius: 10px; min-width: 80px; }
+.vsi-stat-mini span { display: block; font-size: 32px; font-weight: 800; }
+.vsi-stat-mini label { font-size: 12px; font-weight: 600; }
+.vsi-stat-mini.vsi-stat-green { background: #f0fdf4; color: var(--vsi-success); }
+.vsi-stat-mini.vsi-stat-red   { background: #fef2f2; color: var(--vsi-danger); }
+.vsi-stat-mini.vsi-stat-blue  { background: #eff6ff; color: var(--vsi-primary); }
+
+.vsi-result-log { max-height: 300px; overflow-y: auto; border: 1px solid var(--vsi-border); border-radius: 8px; padding: 12px; margin-bottom: 16px; }
+.vsi-result-item { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+.vsi-result-item:last-child { border-bottom: none; }
+.vsi-result-ok  { color: var(--vsi-success); }
+.vsi-result-err { color: var(--vsi-danger); }
+.vsi-result-actions { display: flex; gap: 10px; }
+
+/* Tables */
+.vsi-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.vsi-table th { background: #f8fafc; padding: 10px 12px; text-align: left; font-weight: 600; color: #374151; border-bottom: 2px solid var(--vsi-border); }
+.vsi-table td { padding: 10px 12px; border-bottom: 1px solid var(--vsi-border); }
+.vsi-table tr:hover td { background: #f8fafc; }
+.vsi-table code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 12px; color: #be185d; }
+.vsi-req { color: var(--vsi-danger); font-weight: 600; font-size: 11px; }
+.vsi-table-wrap { overflow-x: auto; }
+
+/* Log entries */
+.vsi-log-entries { padding: 10px; background: #f8fafc; border-radius: 6px; }
+.vsi-log-entry { padding: 4px 0; font-size: 12px; border-bottom: 1px solid #e2e8f0; }
+.vsi-log-ok  { color: var(--vsi-success); }
+.vsi-log-err { color: var(--vsi-danger); }
+.vsi-badge-success { background: #d1fae5; color: var(--vsi-success); padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+.vsi-badge-fail    { background: #fee2e2; color: var(--vsi-danger);  padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+.vsi-status-badge  { padding: 3px 10px; border-radius: 10px; font-size: 11px; font-weight: 600; text-transform: capitalize; }
+.vsi-status-completed { background: #d1fae5; color: var(--vsi-success); }
+.vsi-status-pending   { background: #fef9c3; color: #854d0e; }
+
+/* Platforms */
+.vsi-platform-list { display: flex; flex-wrap: wrap; gap: 12px; }
+.vsi-platform-item { display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: #f8fafc; border-radius: 8px; border: 1px solid var(--vsi-border); font-size: 13px; font-weight: 500; }
+
+/* Settings */
+.vsi-settings-section { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--vsi-border); }
+.vsi-settings-section:last-of-type { border-bottom: none; }
+.vsi-settings-section h3 { font-size: 15px; color: #0f172a; margin-bottom: 16px; }
+.vsi-field-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.vsi-field-row label:first-child { min-width: 160px; font-size: 13px; font-weight: 600; color: #374151; }
+.vsi-field-row select, .vsi-field-row input[type="color"] {
+    padding: 7px 12px; border: 1px solid var(--vsi-border); border-radius: 8px;
+    font-size: 13px; color: #374151; background: #fff;
+}
+.vsi-field-hint { font-size: 11px; color: var(--vsi-gray); }
+.vsi-toggle-label { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13px; font-weight: 600; }
+.vsi-settings-actions { padding-top: 8px; }
+.vsi-settings-saved { background: #d1fae5; color: var(--vsi-success); padding: 10px 16px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; }
+
+/* Sample code */
+.vsi-code-preview {
+    background: #0f172a; color: #94a3b8; padding: 16px; border-radius: 8px;
+    font-size: 12px; overflow-x: auto; margin-bottom: 14px; white-space: pre;
+}
+
+/* Empty state */
+.vsi-empty-state { text-align: center; padding: 60px 20px; }
+.vsi-empty-icon  { font-size: 52px; display: block; margin-bottom: 12px; }
+
+/* Spinner */
+.vsi-spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: vsi-spin .6s linear infinite; }
+@keyframes vsi-spin { to { transform: rotate(360deg); } }
+
+/* ─── Manual Add Page ───────────────────────────────────────────── */
+.vsi-badge-info {
+    background: #dbeafe; color: #1d4ed8;
+    padding: 2px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 600; margin-left: 8px; vertical-align: middle;
+}
+.vsi-manual-common-card {
+    background: #fff; border-radius: var(--vsi-radius);
+    padding: 22px 24px; margin-bottom: 18px;
+    box-shadow: var(--vsi-shadow); border: 1px solid var(--vsi-border);
+}
+.vsi-manual-common-card h2 { margin: 0 0 16px; font-size: 15px; font-weight: 700; color: #0f172a; }
+.vsi-common-grid { display: flex; flex-direction: column; gap: 12px; }
+.vsi-common-row  { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.vsi-manual-main-card {
+    background: #fff; border-radius: var(--vsi-radius);
+    padding: 22px 24px; margin-bottom: 100px;
+    box-shadow: var(--vsi-shadow); border: 1px solid var(--vsi-border);
+}
+.vsi-manual-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; flex-wrap: wrap; gap: 10px; }
+.vsi-manual-header h2 { margin: 0; font-size: 15px; font-weight: 700; color: #0f172a; }
+.vsi-manual-actions-top { display: flex; gap: 8px; }
+.vsi-manual-hint { font-size: 12px; color: var(--vsi-gray); margin: 0 0 16px; }
+
+/* Bulk paste panel */
+.vsi-bulk-panel {
+    background: #f8fafc; border: 1px solid var(--vsi-border);
+    border-radius: 10px; padding: 16px; margin-bottom: 16px;
+}
+.vsi-bulk-panel label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #374151; }
+.vsi-bulk-actions { display: flex; gap: 8px; margin-top: 10px; }
+
+/* URL Entry rows */
+.vsi-url-entry {
+    border: 1px solid var(--vsi-border); border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 12px;
+    background: #fafbfc; transition: border-color .2s, box-shadow .2s;
+    position: relative;
+}
+.vsi-url-entry:hover { border-color: #93c5fd; box-shadow: 0 2px 10px rgba(37,99,235,.06); }
+.vsi-url-entry.vsi-fetched { border-color: #86efac; background: #f0fdf4; }
+.vsi-url-entry.vsi-fetch-error { border-color: #fca5a5; background: #fef2f2; }
+
+.vsi-entry-header { display: flex; align-items: center; gap: 10px; }
+.vsi-entry-num { font-size: 12px; font-weight: 700; color: var(--vsi-gray); min-width: 28px; }
+.vsi-entry-url-row { display: flex; gap: 8px; flex: 1; }
+.vsi-remove-entry { margin-left: auto; flex-shrink: 0; }
+
+/* Expanded fields */
+.vsi-entry-fields { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--vsi-border); }
+.vsi-fetched-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #d1fae5; color: var(--vsi-success);
+    padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+    margin-bottom: 12px;
+}
+.vsi-fields-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.vsi-col-full  { grid-column: 1 / -1; }
+.vsi-field-group { display: flex; flex-direction: column; gap: 5px; }
+.vsi-field-group label { font-size: 12px; font-weight: 600; color: #475569; }
+.vsi-kw-hint { font-weight: 400; font-size: 10px; color: var(--vsi-gray); }
+
+.vsi-platform-info { margin-top: 8px; font-size: 11px; color: var(--vsi-gray); }
+.vsi-platform-info strong { color: #334155; }
+
+/* Inputs */
+.vsi-input-full {
+    width: 100%; padding: 8px 12px;
+    border: 1px solid var(--vsi-border); border-radius: 8px;
+    font-size: 13px; color: #0f172a; background: #fff;
+    box-sizing: border-box; transition: border-color .2s, box-shadow .2s;
+}
+.vsi-input-full:focus { outline: none; border-color: var(--vsi-primary); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+.vsi-textarea-full {
+    width: 100%; padding: 8px 12px;
+    border: 1px solid var(--vsi-border); border-radius: 8px;
+    font-size: 13px; color: #0f172a; background: #fff;
+    box-sizing: border-box; resize: vertical;
+    transition: border-color .2s, box-shadow .2s;
+}
+.vsi-textarea-full:focus { outline: none; border-color: var(--vsi-primary); box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+
+/* Loading state */
+.vsi-entry-loading { display: flex; align-items: center; gap: 8px; padding-top: 10px; font-size: 13px; color: var(--vsi-gray); }
+.vsi-spinner-dark {
+    display: inline-block; width: 14px; height: 14px;
+    border: 2px solid #cbd5e1; border-top-color: var(--vsi-primary);
+    border-radius: 50%; animation: vsi-spin .6s linear infinite;
+}
+
+/* Empty state */
+.vsi-empty-urls {
+    text-align: center; padding: 40px 20px; color: var(--vsi-gray);
+    border: 2px dashed var(--vsi-border); border-radius: 10px; margin-top: 8px;
+}
+.vsi-empty-urls span { font-size: 36px; display: block; margin-bottom: 8px; }
+.vsi-empty-urls p { font-size: 13px; margin: 0; }
+
+/* Sticky submit bar */
+.vsi-submit-bar {
+    position: fixed; bottom: 0; left: 160px; right: 0;
+    background: #1e293b; padding: 14px 28px;
+    box-shadow: 0 -4px 20px rgba(0,0,0,.2); z-index: 9999;
+}
+.vsi-submit-bar-inner { display: flex; align-items: center; justify-content: space-between; max-width: 900px; }
+.vsi-count-label { color: #94a3b8; font-size: 13px; font-weight: 600; }
+.vsi-submit-bar-actions { display: flex; gap: 10px; }
+
+/* thumbnail preview */
+.vsi-thumbnail-preview { grid-column: 1 / -1; }
+.vsi-thumb-img { display: block; margin-top: 6px; border: 2px solid var(--vsi-border); }
+
+@media (max-width: 782px) {
+    .vsi-submit-bar { left: 0; }
+    .vsi-fields-grid { grid-template-columns: 1fr; }
+    .vsi-common-row { grid-template-columns: 1fr; }
+    .vsi-entry-url-row { flex-direction: column; }
+}

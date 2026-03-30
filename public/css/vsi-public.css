@@ -1,0 +1,216 @@
+/* ─── VSI Frontend Video Styles ─────────────────────────────────────────── */
+:root {
+    --vsi-accent:     #e63946;
+    --vsi-accent-rgb: 230, 57, 70;
+    --vsi-dark:       #0f172a;
+    --vsi-mid:        #334155;
+    --vsi-light:      #64748b;
+    --vsi-bg-soft:    #f8fafc;
+    --vsi-border:     #e2e8f0;
+    --vsi-radius-lg:  16px;
+    --vsi-radius:     12px;
+    --vsi-shadow:     0 4px 24px rgba(0,0,0,.09);
+    --vsi-shadow-lg:  0 8px 40px rgba(0,0,0,.14);
+}
+
+/* ── Post Wrapper ─────────────────────────────────────────────────────── */
+.vsi-post-wrapper {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+/* ── Video Container: Responsive 16:9 ────────────────────────────────── */
+.vsi-player-block {
+    margin: 0 0 32px;
+}
+
+.vsi-video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: var(--vsi-radius-lg);
+    background: #000;
+    box-shadow: var(--vsi-shadow-lg);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.vsi-video-container:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 56px rgba(0,0,0,.18);
+}
+
+.vsi-video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: var(--vsi-radius-lg);
+}
+
+/* Direct video player */
+.vsi-direct-player {
+    width: 100%;
+    border-radius: var(--vsi-radius-lg);
+    box-shadow: var(--vsi-shadow-lg);
+    background: #000;
+    display: block;
+}
+
+/* ── Platform-specific accents ────────────────────────────────────────── */
+.vsi-platform-youtube  .vsi-video-container { box-shadow: 0 8px 40px rgba(255,0,0,.18); }
+.vsi-platform-vimeo    .vsi-video-container { box-shadow: 0 8px 40px rgba(26,183,234,.18); }
+.vsi-platform-dailymotion .vsi-video-container { box-shadow: 0 8px 40px rgba(0,117,225,.18); }
+
+/* ── Video Platform Badge ─────────────────────────────────────────────── */
+.vsi-platform-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.vsi-badge-youtube    { background: #fee2e2; color: #b91c1c; }
+.vsi-badge-vimeo      { background: #dbeafe; color: #1d4ed8; }
+.vsi-badge-dailymotion{ background: #ede9fe; color: #6d28d9; }
+.vsi-badge-direct     { background: #d1fae5; color: #065f46; }
+
+/* ── Description Block ────────────────────────────────────────────────── */
+.vsi-description-block {
+    padding: 24px 28px;
+    background: var(--vsi-bg-soft);
+    border-radius: var(--vsi-radius);
+    border-left: 4px solid var(--vsi-accent);
+    margin-bottom: 24px;
+}
+
+.vsi-section-heading {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: var(--vsi-dark) !important;
+    margin: 0 0 12px !important;
+    padding: 0 !important;
+    border: none !important;
+}
+.vsi-section-heading::before { display: none !important; }
+
+.vsi-description-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--vsi-mid);
+    margin: 0;
+}
+
+/* ── Watch Info Bar ───────────────────────────────────────────────────── */
+.vsi-watch-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #fff;
+    border: 1px solid var(--vsi-border);
+    border-radius: var(--vsi-radius);
+    margin-bottom: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.05);
+}
+
+.vsi-info-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--vsi-light);
+}
+
+.vsi-platform-icon { font-size: 18px; }
+.vsi-platform-youtube::before    { content: '▶'; color: #dc2626; }
+.vsi-platform-vimeo::before      { content: '⬡'; color: #1da1f2; }
+.vsi-platform-dailymotion::before{ content: '◉'; color: #0075e1; }
+.vsi-platform-direct::before     { content: '🎬'; }
+.vsi-platform-oembed::before     { content: '🔗'; }
+
+.vsi-original-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    background: var(--vsi-accent);
+    color: #fff !important;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background .2s, transform .1s, box-shadow .2s;
+    box-shadow: 0 3px 10px rgba(var(--vsi-accent-rgb), .35);
+}
+.vsi-original-link:hover {
+    background: #c1121f;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(var(--vsi-accent-rgb), .45);
+    color: #fff !important;
+}
+
+/* ── Share Strip (optional) ───────────────────────────────────────────── */
+.vsi-share-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--vsi-border);
+    flex-wrap: wrap;
+}
+.vsi-share-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--vsi-light); }
+.vsi-share-btn {
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity .2s;
+}
+.vsi-share-btn:hover { opacity: .8; }
+.vsi-share-twitter  { background: #1da1f2; color: #fff !important; }
+.vsi-share-facebook { background: #1877f2; color: #fff !important; }
+.vsi-share-whatsapp { background: #25d366; color: #fff !important; }
+
+/* ── Loading Skeleton ─────────────────────────────────────────────────── */
+.vsi-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: vsi-shimmer 1.5s infinite;
+    border-radius: 8px;
+}
+.vsi-skeleton-video { padding-bottom: 56.25%; margin-bottom: 24px; }
+@keyframes vsi-shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+    .vsi-description-block { padding: 18px; }
+    .vsi-watch-info { flex-direction: column; align-items: flex-start; }
+    .vsi-original-link { width: 100%; justify-content: center; }
+    .vsi-video-container { border-radius: 10px; }
+    .vsi-section-heading { font-size: 16px !important; }
+}
+
+/* ── Dark mode support ────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+    .vsi-description-block  { background: #1e293b; }
+    .vsi-section-heading    { color: #f1f5f9 !important; }
+    .vsi-description-text   { color: #cbd5e1; }
+    .vsi-watch-info         { background: #1e293b; border-color: #334155; }
+}
